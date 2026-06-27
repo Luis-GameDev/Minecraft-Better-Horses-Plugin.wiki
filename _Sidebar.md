@@ -1,5 +1,6 @@
 <img width="1346" height="50" alt="c32a426d-6cdf-4a62-8ea0-025f5afa7006-removebg-preview" src="https://github.com/user-attachments/assets/1dfc9026-d0ee-4d05-a6f6-44eaddef5218" />
-<br><br><br><br>
+<br><br>
+
 - [**Home**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
 - [**How it works**](https://github.com/) - Comprehensive guide for server admins & players.
 - [**Video Showcase**](https://youtu.be/7rTkeEhS2r0?si=aTurGABbD9Reg0kf) - Watch and learn.

@@ -53,23 +53,14 @@
 ### ⚙️ Commands 
 
 - 🎒 **/horse despawn**  
-  Converts a **tamed horse you're riding** into a **saddle item** that stores:
-  - All core stats (including current HP)
-  - Gender
-  - Owner UUID
-  - Saddle & Armor
-  - Color & Style
-  - Trait
-  - Neutered status
-  - Custom name (if set)
-    
+  Converts a tamed horse you're riding into a **horse item** that stores all it's data until respawned.
   A horse can only be despawned by its owner.
 
 - ✂️ **/horse neuter**  
   Castrates the horse item in your mainhand. Castration is permanent and cannot be undone. 
 
 - 🧲 **/horse spawn**  
-  Spawns a horse **identical to the original** using the stored data in the horse item. 
+  Respawns your horse using the stored data in the horse item. 
   Additionally a horse can be spawned by rightclicking while holding the horse item.
 
 - ⚙️ **/horse info**
@@ -80,4 +71,4 @@
 
 - 🛠 **/horsecreate [health] [speed] [jump] [gender] [name] [trait] [growth] [mounttype] [neutered]**  
   Administrator command to generate a custom horse item with your own stats, name, and optional **specific trait**.  
-  If no trait is provided, one is selected randomly based on configured chances, traits can only be selected if enabled in the config.
+  If no trait is provided, one is selected randomly based on configured chances, traits can only be selected if enabled in the config. 

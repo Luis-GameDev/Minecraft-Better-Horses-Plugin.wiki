@@ -13,7 +13,10 @@
 - [**Installation**](https://github.com/)
 - [**Configuration**](https://github.com/)
   - [**config.yml**](https://github.com/)
+    - [**Horse Item Configuration**](https://github.com/)
   - [**language.yml**](https://github.com/)
+    - [**PlaceholderAPI**](https://github.com/)
+    - [**MiniMessage**](https://github.com/)
 
 ---
 
@@ -23,35 +26,27 @@
 - [**Genetics**](https://github.com/)
 - [**Breeding**](https://github.com/)
 - [**Training**](https://github.com/)
-- [**Traits**](https://github.com/)
+- [**Trampling**](https://github.com/)
+- [**Sand Slowness**](https://github.com/)
+- [**Mount Types**](https://github.com/)
+- [**Rider Buffs**](https://github.com/)
+- [**Vanilla Fixes**](https://github.com/)
 
 ---
 
 ### Commands
 - [**/horsecreate**](https://github.com/)
-- [**TownyChat Changelog**](https://github.com/)
+- [**/horse spawn**](https://github.com/)
+- [**/horse despawn**](https://github.com/)
+- [**/horse neuter**](https://github.com/)
+- [**/horse info**](https://github.com/)
+- [**/horse reload**](https://github.com/)
 
 ---
 
 ### Developer API
-- [**Growth**](https://github.com/TownyAdvanced/Towny/blob/master/Towny/src/main/resources/ChangeLog.txt)
-- [**TownyChat Changelog**](https://github.com/TownyAdvanced/TownyChat/blob/master/resources/changelog.txt)
+- [**Integration**](https://github.com/)
+- [**Methods**](https://github.com/)
+- [**Classes**](https://github.com/)
+- [**Events**](https://github.com/)
 
----
-
-### [Reference](https://github.com/TownyAdvanced/Towny/wiki/Reference)
-- [**Commands**](https://github.com/TownyAdvanced/Towny/wiki/Towny-Commands)
-- [**Permission Nodes**](https://github.com/TownyAdvanced/Towny/wiki/Towny-Permission-Nodes)
-- [**Placeholders (PAPI)**](https://github.com/TownyAdvanced/Towny/wiki/Placeholders)
-- [**Configs**](https://github.com/TownyAdvanced/Towny/wiki/Config-Files)
-  - [**Config.yml**](https://github.com/TownyAdvanced/Towny/wiki/Default-Config.yml)
-  - [**Database.yml**](https://github.com/TownyAdvanced/Towny/wiki/Database.yml)
-  - [**Townyperms.yml**](https://github.com/TownyAdvanced/Towny/wiki/Default-Townyperms.yml)
-  - [**ChatConfig.yml**](https://github.com/TownyAdvanced/Towny/wiki/Default-ChatConfig.yml)
-  - [**Channels.yml**](https://github.com/TownyAdvanced/Towny/wiki/Default-Channels.yml)
-
----
-
-### Misc
-- [**Plugins using the Towny API**](https://github.com/TownyAdvanced/Towny/wiki/Plugins-using-the-Towny-API)
-- [**Siege War Wiki**](https://github.com/TownyAdvanced/SiegeWar/wiki)

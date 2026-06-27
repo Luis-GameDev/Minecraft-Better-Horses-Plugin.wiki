@@ -12,6 +12,7 @@
 ### Setup
 - [**Installation**](https://github.com/)
 - [**Configuration**](https://github.com/)
+  - [**Permissions**](https://github.com/)
   - [**config.yml**](https://github.com/)
     - [**Horse Item Configuration**](https://github.com/)
   - [**language.yml**](https://github.com/)

@@ -1,5 +1,4 @@
-## Better Horses 🐴
-<img width="2754" height="472" alt="banner" src="https://github.com/user-attachments/assets/ddd2a878-4cb8-4f4f-94c2-74443f9d5b3f" />
+<img width="1346" height="185" alt="c32a426d-6cdf-4a62-8ea0-025f5afa7006-removebg-preview" src="https://github.com/user-attachments/assets/1dfc9026-d0ee-4d05-a6f6-44eaddef5218" />
 
 - [**Home**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
 - [**How it works**](https://github.com/) - Comprehensive guide for server admins & players.

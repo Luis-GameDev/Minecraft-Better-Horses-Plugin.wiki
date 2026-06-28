@@ -11,7 +11,7 @@
 ---
 
 ### Setup
-- [**Installation**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
+- [**Installation**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/installation)
 - [**Configuration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/configuration)
   - [**Permissions**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/Permissions)
   - [**config.yml**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/config.yml)

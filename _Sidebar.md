@@ -12,7 +12,7 @@
 
 ### Setup
 - [**Installation**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Configuration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
+- [**Configuration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/configuration)
   - [**Permissions**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/Permissions)
   - [**config.yml**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/config.yml)
     - [**Horse Item Configuration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/config.yml#horse-item-configuration)

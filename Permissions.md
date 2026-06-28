@@ -12,6 +12,7 @@ Permissions for a specific feature only apply when the feature is enabled.
 | `betterhorses.*` | Grants access to all BetterHorses permissions | `op` |
 | `betterhorses.trait.*` | Grants access to all horse traits | `true` |
 | `betterhorses.rider.*` | Grants access to all rider bonuses | `true` |
+| `betterhorses.spawn.*` | Grants access to all spawn methods | `true` |
 
 ---
 

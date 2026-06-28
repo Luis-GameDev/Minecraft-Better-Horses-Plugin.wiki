@@ -17,7 +17,7 @@
     - [**Horse Item Configuration**](https://github.com/)
   - [**language.yml**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/language.yml)
     - [**PlaceholderAPI**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/language.yml#placeholderapi)
-    - [**MiniMessage**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/language.yml#minimessages)
+    - [**MiniMessage**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/language.yml#minimessage-integration)
 
 ---
 

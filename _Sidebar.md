@@ -23,7 +23,7 @@
 ---
 
 ### Features
-- [**Growth**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
+- [**Growth**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/Growth)
 - [**Traits**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
 - [**Genetics**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
 - [**Breeding**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)

@@ -3,20 +3,23 @@
 <!--StartFragment--><html><head></head><body><h1>🐎 BetterHorses Developer API</h1><blockquote><p>The BetterHorses API provides public developer-facing hooks for creating, inspecting, modifying, converting, and reacting to BetterHorses mounts without directly accessing internal plugin implementation details.</p></blockquote><h3>Packages</h3><pre><code class="language-java">me.luisgamedev.betterhorses.api
 me.luisgamedev.betterhorses.api.events
 </code></pre><hr><h2>📖 API Reference</h2>
-Reference | Description
--- | --
-BetterHorsesAPI | Main entry point for creating, converting, checking, and managing mounts
-BetterHorse | Wrapper for an in-world BetterHorses mount
-BetterHorseItem | Wrapper for a BetterHorses horse item
-HorseItemTextureData | Texture and model information
-BetterHorseKeys | Stable PDC NamespacedKey constants
-BetterHorseSpawnEvent | Mount spawn event
-BetterHorseDespawnEvent | Mount-to-item conversion event
-BetterHorseBreedEvent | Custom breeding event
-BetterHorseNeuterEvent | Horse neutering event
-BetterHorseAbilityUseEvent | Trait ability activation event
-Usage Examples | Common API implementation examples
-Important Notes | Conversion, nullability, PDC, and event behavior
+
+| Reference | Description |
+|---|---|
+| [`BetterHorsesAPI`](#-betterhorsesapi) | Main entry point for creating, converting, checking, and managing mounts |
+| [`BetterHorse`](#-betterhorse) | Wrapper for an in-world BetterHorses mount |
+| [`BetterHorseItem`](#-betterhorseitem) | Wrapper for a BetterHorses horse item |
+| [`HorseItemTextureData`](#-horseitemtexturedata) | Texture and model information |
+| [`BetterHorseKeys`](#-betterhorsekeys) | Stable PDC `NamespacedKey` constants |
+| [`BetterHorseSpawnEvent`](#betterhorsespawnevent) | Mount spawn event |
+| [`BetterHorseDespawnEvent`](#betterhorsedespawnevent) | Mount-to-item conversion event |
+| [`BetterHorseBreedEvent`](#betterhorsebreedevent) | Custom breeding event |
+| [`BetterHorseNeuterEvent`](#betterhorseneuterevent) | Horse neutering event |
+| [`BetterHorseAbilityUseEvent`](#betterhorseabilityuseevent) | Trait ability activation event |
+| [Usage Examples](#-usage-examples) | Common API implementation examples |
+| [Important Notes](#-important-api-notes) | Conversion, nullability, PDC, and event behavior |
+
+---
 
 <h3>Value normalization</h3><p>The class automatically normalizes its values:</p><ul><li><p><code inline="">null</code> strings remain <code inline="">null</code></p></li><li><p>Empty strings become <code inline="">null</code></p></li><li><p>Whitespace-only strings become <code inline="">null</code></p></li><li><p>Strings are trimmed</p></li><li><p>Custom Model Data values <code inline="">&lt;= 0</code> become <code inline="">null</code></p></li></ul><p>Create completely empty texture data with:</p><pre><code class="language-java">HorseItemTextureData texture = HorseItemTextureData.empty();
 </code></pre><hr><h1>🔑 <code inline="">BetterHorseKeys</code></h1><p><code inline="">BetterHorseKeys</code> exposes the stable <code inline="">NamespacedKey</code> constants used by BetterHorses.</p><p>These keys are intended to remain stable for backwards compatibility.</p><blockquote><p>[!TIP]<br>Prefer <code inline="">BetterHorse</code>, <code inline="">BetterHorseItem</code>, and <code inline="">BetterHorsesAPI</code> whenever they expose the functionality you need. Direct PDC access should generally be reserved for advanced integrations.</p></blockquote><h2>Core Mount Data</h2><pre><code class="language-java">BetterHorseKeys.GENDER

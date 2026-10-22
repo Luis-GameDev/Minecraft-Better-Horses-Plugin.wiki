@@ -93,8 +93,7 @@ Or use:
 
 Optional but supported:
 
-- **PlaceholderAPI** → Use placeholders in messages/lore
-- **ProtocolLib** → Required to make player armor invisible while using the ghosthorse ability
+- **PlaceholderAPI** → Use placeholders in messages/lore/postprocessing-shaders
 - **LuckPerms** → Manage permissions easily
 
 ---

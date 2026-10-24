@@ -27,7 +27,7 @@
 - [**Traits**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/traits)
 - [**Genetics**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/genetics)
 - [**Breeding**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/breeding)
-- [**Training**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
+- [**Training**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/training)
 - [**Trampling**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
 - [**Sand Slowness**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
 - [**Mount Types**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)

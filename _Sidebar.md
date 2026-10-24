@@ -29,7 +29,7 @@
 - [**Breeding**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/breeding)
 - [**Training**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/training)
 - [**Trampling**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/trampling)
-- [**Block Speed Effects**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Block Speed Effects**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/block‐speed‐effects)
 - [**Mount Types**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
 - [**Rider Buffs**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
 - [**Vanilla Fixes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)

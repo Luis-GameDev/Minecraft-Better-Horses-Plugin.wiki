@@ -31,7 +31,7 @@
 - [**Trampling**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/trampling)
 - [**Block Speed Effects**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/block‐speed‐effects)
 - [**Mount Types**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/mount‐types)
-- [**Rider Buffs**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/rider-buffs)
+- [**Rider Buffs**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/rider‐buffs)
 - [**Vanilla Fixes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/vanilla‐fixes)
 - [**Postprocessing Shaders**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/postprocessing‐shaders)
 

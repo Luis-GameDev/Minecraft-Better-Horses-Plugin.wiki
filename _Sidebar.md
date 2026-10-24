@@ -2,7 +2,7 @@
 <br><br>
 
 - [**Home**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**How it works**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/how-it-works) - Comprehensive guide for server admins & players.
+- [**How it works**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/how‐it‐works) - Comprehensive guide for server admins & players.
 - [**FAQ**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/FAQ) - Frequently asked questions.
 - [**Video Showcase**](https://youtu.be/7rTkeEhS2r0?si=aTurGABbD9Reg0kf) - Watch and learn.
 - [**Better Horses API**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/API) - Guide for plugin developers.

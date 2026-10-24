@@ -28,29 +28,29 @@
 - [**Genetics**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/genetics)
 - [**Breeding**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/breeding)
 - [**Training**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/training)
-- [**Trampling**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Block Speed Effects**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Mount Types**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Rider Buffs**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Vanilla Fixes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
+- [**Trampling**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/trampling)
+- [**Block Speed Effects**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Mount Types**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Rider Buffs**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Vanilla Fixes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
 - [**Postprocessing Shaders**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/postprocessing‐shaders)
 
 ---
 
 ### Commands
-- [**/horsecreate**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**/horse spawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**/horse despawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**/horse neuter**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**/horse info**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**/horse reload**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
+- [**/horsecreate**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**/horse spawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**/horse despawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**/horse neuter**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**/horse info**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**/horse reload**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
 
 ---
 
 ### Developer API
-- [**Integration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Methods**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Classes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
-- [**Events**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki)
+- [**Integration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Methods**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Classes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Events**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
 
 <br>

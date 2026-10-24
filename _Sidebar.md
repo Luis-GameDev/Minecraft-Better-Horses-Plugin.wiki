@@ -39,11 +39,11 @@
 
 ### Commands
 - [**/horsecreate**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_horsecreate)
-- [**/horse spawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
-- [**/horse despawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
-- [**/horse neuter**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
-- [**/horse info**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
-- [**/horse reload**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**/horse spawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_spawn)
+- [**/horse despawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_despawn)
+- [**/horse neuter**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_neuter)
+- [**/horse info**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_info)
+- [**/horse reload**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_reload)
 
 ---
 

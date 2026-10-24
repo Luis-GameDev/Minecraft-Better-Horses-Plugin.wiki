@@ -1,5 +1,3 @@
----
-
 **Need a hand?**
 
 Couldn't find what you were looking for? Ask in our [Discord community](https://discord.gg/gBEKWGanM7) for help with BetterHorses.

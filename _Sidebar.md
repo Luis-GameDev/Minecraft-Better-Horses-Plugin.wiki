@@ -38,7 +38,7 @@
 ---
 
 ### Commands
-- [**/horsecreate**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**/horsecreate**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_horsecreate)
 - [**/horse spawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
 - [**/horse despawn**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
 - [**/horse neuter**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)

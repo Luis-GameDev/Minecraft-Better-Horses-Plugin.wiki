@@ -1,11 +1,8 @@
 # How BetterHorses Works
 
-BetterHorses expands Minecraft’s mount system with breeding genetics, training, growth, traits, and horse item storage. Its largely event-driven design 
-
+BetterHorses expands Minecraft’s mount system with breeding genetics, training, growth, traits, and horse item storage. Its largely event-driven design
 helps keep processing low when few players are actively using its features, while storing mount data directly on entities and items removes the need for
-
 an external database. Customizability is central to the plugin: server owners can choose which features to enable and adjust their behavior through
-
 configuration files, creating anything from a complete horse progression system to a minimal setup focused on a single feature.
 
 ---

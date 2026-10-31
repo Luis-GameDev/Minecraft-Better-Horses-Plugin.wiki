@@ -1,7 +1,6 @@
 # 🐎 BetterHorses Developer API
 
 The BetterHorses API provides public developer-facing hooks for creating, inspecting, modifying, converting, and reacting to BetterHorses mounts without directly accessing internal plugin implementation details.
-
 ### Packages
 
 ```java
@@ -13,7 +12,6 @@ me.luisgamedev.betterhorses.api.events
 
 <a id="api-reference"></a>
 ## 📖 API Reference
-
 - [`BetterHorsesAPI`](#betterhorses-api) — Main API entry point
 - [`BetterHorse`](#better-horse) — Wrapper for an in-world BetterHorses mount
 - [`BetterHorseItem`](#better-horse-item) — Wrapper for a BetterHorses horse item
@@ -25,11 +23,11 @@ me.luisgamedev.betterhorses.api.events
   - [`BetterHorseBreedEvent`](#better-horse-breed-event)
   - [`BetterHorseNeuterEvent`](#better-horse-neuter-event)
   - [`BetterHorseAbilityUseEvent`](#better-horse-ability-use-event)
+  - [`HorseTrampleEvent`](#horse-trample-event)
 - [Usage Examples](#usage-examples)
 - [Important API Notes](#important-api-notes)
 - [Common Imports](#common-imports)
 - [Compatibility](#compatibility)
-
 ---
 
 <a id="betterhorses-api"></a>
@@ -40,9 +38,7 @@ me.luisgamedev.betterhorses.api.events
 ```java
 import me.luisgamedev.betterhorses.api.BetterHorsesAPI;
 ```
-
 ## Creating Horse Items
-
 ### `createHorseItem(...)`
 
 ```java
@@ -61,7 +57,6 @@ ItemStack createHorseItem(
     @Nullable SupportedMountType mountType
 )
 ```
-
 Creates a fully tagged BetterHorses item using the configured horse-item material, lore formatting, and texture settings.
 
 The generated item contains the metadata required to reconstruct the mount, including:
@@ -74,12 +69,12 @@ The generated item contains the metadata required to reconstruct the mount, incl
 - Display name
 - Horse color and style
 - Growth stage
+- Hidden individual size multiplier
 - Mount type
 - Trait
 - Neutered state
 - Training data
 - Texture/model data
-
 ### Parameter Behavior
 
 #### `owner`
@@ -92,11 +87,12 @@ The owner parameter is **not** used to determine where the item is dropped if th
 
 #### `targetInventory`
 
-When supplied, BetterHorses attempts to insert the generated horse item directly into this inventory.
-
+When supplied, BetterHorses attempts to insert the generated horse item directly into this inventory. The method still returns the generated item; do not give that return value to the player again after successful insertion.
 #### `dropIfFull`
 
-If the target inventory cannot accept the generated item and `dropIfFull` is `true`, the item is dropped at the location associated with the provided `targetInventory`.
+If the target inventory cannot accept the generated item and `dropIfFull` is `true`, the item is dropped at the location associated with the provided `targetInventory`. This requires an inventory with a non-null world location. For inventories without a world location, pass `null` for `targetInventory` and handle inventory insertion and leftovers yourself.
+
+`dropIfFull` is a primitive `boolean`; pass `true` or `false`, not `null`.
 
 #### `growthStage`
 
@@ -106,7 +102,13 @@ Valid range:
 1 - 10
 ```
 
-Values outside this range default to `10`.
+A `null` value defaults to `10`. Explicit values outside this range throw `IllegalArgumentException`.
+
+The stat values must be finite and positive, and `gender` must be `male` or `female`; invalid data also throws `IllegalArgumentException`.
+
+#### `isNeutered`
+
+The requested neutered flag is applied only when `horse-neutering.enabled` is `true`. Disabling that setting prevents newly created items from being neutered, even when `isNeutered` is `true`. Existing neutered mounts keep their saved status.
 
 #### `mountType`
 
@@ -117,7 +119,6 @@ When no mount type is supplied, BetterHorses defaults to:
 ```java
 SupportedMountType.HORSE
 ```
-
 #### `traitOverride`
 
 When provided, BetterHorses attempts to assign the specified trait if:
@@ -137,9 +138,7 @@ prevents the supplied override from assigning a trait.
 When `traitOverride` is `null`, BetterHorses may randomly select an enabled trait according to its configured chance.
 
 ---
-
 ### `createHorseItem(...)` with Texture Data
-
 ```java
 ItemStack createHorseItem(
     @Nonnull double health,
@@ -157,7 +156,6 @@ ItemStack createHorseItem(
     @Nullable HorseItemTextureData textureData
 )
 ```
-
 Creates a horse item while explicitly supplying texture/model information.
 
 Supported texture values are:
@@ -168,7 +166,6 @@ Supported texture values are:
 - Model string
 
 The regular `createHorseItem(...)` overload uses BetterHorses' configured texture data automatically.
-
 ### Texture Override Behavior
 
 The following configuration option controls how custom texture data is resolved:
@@ -187,49 +184,47 @@ settings:
 ---
 
 ## Getting API Wrappers
-
 ### Entity → `BetterHorse`
 
 ```java
-Optional<BetterHorse> getBetterHorse(AbstractHorse horse)
+@Nullable BetterHorse getBetterHorse(AbstractHorse horse)
 ```
 
 Attempts to wrap an in-world mount as a [`BetterHorse`](#better-horse).
 
 ```java
-BetterHorsesAPI.getBetterHorse(horse).ifPresent(betterHorse -> {
+BetterHorse betterHorse = BetterHorsesAPI.getBetterHorse(horse);
+if (betterHorse != null) {
     double health = betterHorse.getMaxHealth();
     double speed = betterHorse.getSpeed();
     double jump = betterHorse.getJump();
-});
+}
 ```
 
-Returns `Optional.empty()` if the supplied entity is not recognized as a BetterHorses mount.
+Returns `null` if the supplied entity is not recognized as a BetterHorses mount.
 
 ---
-
 ### ItemStack → `BetterHorseItem`
 
 ```java
-Optional<BetterHorseItem> getBetterHorse(ItemStack item)
+@Nullable BetterHorseItem getBetterHorse(ItemStack item)
 ```
 
 Attempts to wrap an item as a [`BetterHorseItem`](#better-horse-item).
 
 ```java
-BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
+BetterHorseItem horseItem = BetterHorsesAPI.getBetterHorse(item);
+if (horseItem != null) {
     Optional<Double> health = horseItem.getHealth();
     Optional<Double> speed = horseItem.getSpeed();
     Optional<Double> jump = horseItem.getJump();
-});
+}
 ```
 
-Returns `Optional.empty()` if the item is not recognized as a BetterHorses horse item.
+Returns `null` if the item is not recognized as a BetterHorses horse item.
 
 ---
-
 ## Item ↔ Entity Conversion
-
 ### Horse Item → Entity
 
 ```java
@@ -241,10 +236,9 @@ Returns `Optional.empty()` if the item is not recognized as a BetterHorses horse
 
 Spawns an in-world BetterHorses mount using the metadata stored on a horse item.
 
-The mount is spawned at the supplied player's location, and that player becomes its owner.
+The mount is spawned at the supplied player's location. A valid saved owner UUID is preserved; the supplied player becomes the owner only when the saved owner is missing or invalid.
 
 Applicable stored data is restored, including:
-
 - Maximum and current health
 - Speed
 - Jump strength
@@ -252,10 +246,12 @@ Applicable stored data is restored, including:
 - Gender
 - Growth stage
 - Growth scale
+- Hidden individual size multiplier
 - Mount type
 - Trait
 - Neutered state
-- Ability cooldown
+- Breeding cooldown
+- Persistent ability cooldowns
 - Custom name
 - Horse color and style
 - Saddle
@@ -267,7 +263,6 @@ Applicable stored data is restored, including:
 - Undead transformation metadata
 
 The method returns `null` when the item cannot be converted or the mount cannot be spawned.
-
 > [!IMPORTANT]
 > `toHorse(...)` does **not** consume or remove the supplied `ItemStack`.
 >
@@ -276,10 +271,9 @@ The method returns `null` when the item cannot be converted or the mount cannot 
 > [!NOTE]
 > `toHorse(...)` does not automatically fire `BetterHorseSpawnEvent`.
 >
-> Use [`callSpawnEvent(...)`](#call-spawn-event) when your custom spawn mechanic should expose the BetterHorses spawn event.
+> Use [`callCancellableSpawnEvent(...)`](#call-cancellable-spawn-event) when your custom spawn mechanic should expose the BetterHorses spawn event and respect cancellation. If it returns `true`, remove the newly spawned mount and keep the source item.
 
 ---
-
 ### Entity → Horse Item
 
 ```java
@@ -304,11 +298,9 @@ Applicable mount data is preserved, including:
 - Chest data
 - BetterHorses metadata
 
-When `ownerOverride` is supplied, its UUID becomes the stored owner.
+The mount's existing Bukkit owner is stored when available. `ownerOverride` supplies a fallback owner only when the mount has no Bukkit owner; it does not replace an existing native owner.
 
-Otherwise, the mount's existing Bukkit owner is used when available.
-
-The method returns `null` if the mount cannot be converted.
+The method returns `null` if the mount cannot be converted, including when its inventory cannot be serialized safely. Keep the source mount when conversion fails.
 
 Chested mounts cannot be converted while the following setting is disabled:
 
@@ -321,14 +313,12 @@ settings:
 > `toItem(...)` does **not** remove the supplied entity.
 >
 > Your plugin is responsible for removing the mount after a successful conversion.
-
 > [!NOTE]
 > `toItem(...)` does not automatically fire `BetterHorseDespawnEvent`.
 >
 > Use [`callDespawnEvent(...)`](#call-despawn-event) when your custom despawn mechanic should expose the BetterHorses despawn event.
 
 ---
-
 ## Item / Entity Checks
 
 ### `isBetterHorse(...)`
@@ -348,7 +338,6 @@ if (BetterHorsesAPI.isBetterHorse(entity)) {
 The method also recognizes older BetterHorses metadata layouts that may not contain the newer mount-type key.
 
 ---
-
 ### `isHorseItem(...)`
 
 ```java
@@ -366,7 +355,6 @@ if (BetterHorsesAPI.isHorseItem(item)) {
 Use this for lightweight checks when a full `BetterHorseItem` wrapper is unnecessary.
 
 ---
-
 ## Event Utility Methods
 
 <a id="call-spawn-event"></a>
@@ -390,10 +378,34 @@ BetterHorsesAPI.callSpawnEvent(
 );
 ```
 
-Useful for custom spawn mechanics that should integrate with BetterHorses event listeners.
+This helper returns `void` and does not report cancellation or perform rollback. Use the cancellation-returning helper below when the result controls whether a custom spawn should continue. Choose one helper per attempt; do not dispatch both.
+
+<a id="call-cancellable-spawn-event"></a>
+### `callCancellableSpawnEvent(...)`
+
+```java
+boolean callCancellableSpawnEvent(
+    AbstractHorse horse,
+    @Nullable ItemStack sourceItem,
+    BetterHorseSpawnEvent.SpawnCause cause
+)
+```
+
+Manually fires `BetterHorseSpawnEvent` and returns `true` if a listener cancelled it. The helper itself does not remove the spawned mount or consume the source item.
+
+```java
+if (BetterHorsesAPI.callCancellableSpawnEvent(
+        horse,
+        sourceItem,
+        BetterHorseSpawnEvent.SpawnCause.ITEM)) {
+    horse.remove();
+    return;
+}
+
+// Continue the successful spawn and consume exactly one source item.
+```
 
 ---
-
 <a id="call-despawn-event"></a>
 ### `callDespawnEvent(...)`
 
@@ -417,7 +429,20 @@ if (BetterHorsesAPI.callDespawnEvent(horse, resultItem)) {
 ```
 
 ---
+## Shader Refresh Utilities
 
+```java
+void refreshShaders(Player player)
+void refreshMountShaders(Entity mount)
+```
+
+`refreshShaders(player)` requests a rule refresh after another plugin silently changes a placeholder, permission, or player state. It can be called from any thread; BetterHorses schedules the update on the player's owning thread.
+
+`refreshMountShaders(mount)` refreshes the mount's riders after a direct mount-data change. Call it on the mount's owning thread.
+
+See [Postprocessing Shaders](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/postprocessing‐shaders#integration-refreshes).
+
+---
 ## Texture Utilities
 
 ### `getConfiguredTextureData()`
@@ -429,7 +454,6 @@ HorseItemTextureData getConfiguredTextureData()
 Returns BetterHorses' currently configured texture/model information.
 
 ---
-
 ### `getTextureData(...)`
 
 ```java
@@ -447,7 +471,6 @@ String itemModel = texture.getItemModel();
 ```
 
 ---
-
 ### `applyTextureData(...)`
 
 ```java
@@ -476,14 +499,11 @@ Passing `null` clears the texture/model values handled by the API.
 
 <a id="better-horse"></a>
 # 🐴 `BetterHorse`
-
 `BetterHorse` wraps an in-world `AbstractHorse` and provides convenient access to BetterHorses mount data.
 
 > [!TIP]
 > Prefer `BetterHorsesAPI.getBetterHorse(horse)` over directly constructing the wrapper so the entity is verified first.
-
 ## Method Reference
-
 | Method | Return Type | Description |
 |---|---|---|
 | `getHandle()` | `AbstractHorse` | Returns the underlying Bukkit entity |
@@ -496,10 +516,9 @@ Passing `null` clears the texture/model values handled by the API.
 | `getTrait()` | `Optional<String>` | Gets the current trait key |
 | `setTrait(String)` | `void` | Changes or removes the trait |
 | `getGrowthStage()` | `Optional<Integer>` | Gets the stored growth stage |
-| `setGrowthStage(int)` | `void` | Changes the stored growth stage |
+| `setGrowthStage(int)` | `void` | Validates the stage and reconciles age and scale when custom growth is enabled |
 | `getTextureData()` | `HorseItemTextureData` | Gets texture/model metadata |
 | `setTextureData(...)` | `void` | Changes texture/model metadata |
-
 ### Stats
 
 The stat setters synchronize the corresponding Bukkit attribute and BetterHorses PDC value.
@@ -523,7 +542,6 @@ betterHorse.setTrait(null);
 ```
 
 Non-empty trait keys are stored in lowercase.
-
 ### Growth Stage
 
 ```java
@@ -532,9 +550,8 @@ Optional<Integer> stage = betterHorse.getGrowthStage();
 betterHorse.setGrowthStage(8);
 ```
 
-> [!WARNING]
-> `setGrowthStage(...)` changes the stored growth-stage metadata only. It does not automatically recalculate the mount's scale or age.
-
+> [!IMPORTANT]
+> Valid stages are `1` to `10`; other values throw `IllegalArgumentException`. With custom growth enabled for the mount, the setter immediately updates age, age lock, and size, including the saved individual size multiplier. Lowering an adult below the riding/breeding threshold clears love mode and ejects passengers. With custom growth disabled, the setter updates the saved stage without forcing the mount's vanilla age.
 ### Texture Data
 
 ```java
@@ -559,9 +576,7 @@ Passing `null` removes the stored texture/model values.
 
 > [!TIP]
 > Prefer `BetterHorsesAPI.getBetterHorse(item)` so the item is verified before being wrapped.
-
 ## Method Reference
-
 | Method | Return Type | Description |
 |---|---|---|
 | `getHandle()` | `ItemStack` | Returns the underlying item |
@@ -571,11 +586,11 @@ Passing `null` removes the stored texture/model values.
 | `getMountType()` | `Optional<String>` | Gets the stored entity type |
 | `getTextureData()` | `HorseItemTextureData` | Gets texture/model data |
 | `setTextureData(...)` | `void` | Changes texture/model data |
-
 ### Example
 
 ```java
-BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
+BetterHorseItem horseItem = BetterHorsesAPI.getBetterHorse(item);
+if (horseItem != null) {
     horseItem.getHealth().ifPresent(health -> {
         // Use health
     });
@@ -583,7 +598,7 @@ BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
     horseItem.getMountType().ifPresent(mountType -> {
         // Use mount type
     });
-});
+}
 ```
 
 ---
@@ -592,7 +607,6 @@ BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
 # 🎨 `HorseItemTextureData`
 
 `HorseItemTextureData` represents texture/model references associated with BetterHorses items and mounts.
-
 ## Constructor
 
 ```java
@@ -614,7 +628,6 @@ HorseItemTextureData texture = new HorseItemTextureData(
     "horse_model"
 );
 ```
-
 ## Method Reference
 
 | Method | Return Type | Description |
@@ -625,7 +638,6 @@ HorseItemTextureData texture = new HorseItemTextureData(
 | `getModelString()` | `String` or `null` | Model reference |
 | `isEmpty()` | `boolean` | Checks whether all values are unset |
 | `empty()` | `HorseItemTextureData` | Creates empty texture data |
-
 ### Value Normalization
 
 `HorseItemTextureData` automatically normalizes supplied values:
@@ -646,14 +658,12 @@ HorseItemTextureData texture = HorseItemTextureData.empty();
 
 <a id="better-horse-keys"></a>
 # 🔑 `BetterHorseKeys`
-
 `BetterHorseKeys` exposes the stable `NamespacedKey` constants used by BetterHorses.
 
 These keys are intended to remain stable for backwards compatibility.
 
 > [!TIP]
 > Prefer `BetterHorse`, `BetterHorseItem`, and `BetterHorsesAPI` whenever they expose the functionality you need. Direct PDC access should generally be reserved for advanced integrations.
-
 ## Core Mount Data
 
 ```java
@@ -667,25 +677,46 @@ BetterHorseKeys.NAME
 BetterHorseKeys.STYLE
 BetterHorseKeys.COLOR
 BetterHorseKeys.GROWTH_STAGE
+BetterHorseKeys.VANILLA_AGE
 BetterHorseKeys.MOUNT_TYPE
+BetterHorseKeys.CAMEL_HUSK
 BetterHorseKeys.TRAIT
 BetterHorseKeys.NEUTERED
 BetterHorseKeys.COOLDOWN
 ```
 
+## Individual Size Data
+
+```java
+BetterHorseKeys.RANDOM_SIZE_MULTIPLIER
+BetterHorseKeys.RANDOM_SIZE_APPLIED_SCALE
+```
+
+`RANDOM_SIZE_MULTIPLIER` stores the persistent individual multiplier as a `DOUBLE`. It is preserved by item/entity conversion and is not inherited by foals or displayed in item lore or inspection text.
+
+`RANDOM_SIZE_APPLIED_SCALE` is an internal runtime marker for the last applied size. Avoid modifying this marker directly.
+
 ## Equipment Data
 
 ```java
 BetterHorseKeys.SADDLE
+BetterHorseKeys.SADDLE_DATA
 BetterHorseKeys.ARMOR
 BetterHorseKeys.ARMOR_DATA
 ```
-
 ## Chested Mount Data
 
 ```java
 BetterHorseKeys.CHESTED
 BetterHorseKeys.CHEST_CONTENTS
+```
+
+## Llama Data
+
+```java
+BetterHorseKeys.LLAMA_STRENGTH
+BetterHorseKeys.LLAMA_COLOR
+BetterHorseKeys.LLAMA_DECOR
 ```
 
 ## Base Stats
@@ -706,7 +737,6 @@ BetterHorseKeys.TRAINING_FEEDING_UNITS
 BetterHorseKeys.TRAINING_BRUSH_COOLDOWN
 BetterHorseKeys.TRAINING_FEED_COOLDOWN
 ```
-
 ## Texture / Model Data
 
 ```java
@@ -715,7 +745,6 @@ BetterHorseKeys.TEXTURE_ITEM_MODEL
 BetterHorseKeys.TEXTURE_CIT_STRING
 BetterHorseKeys.TEXTURE_MODEL_STRING
 ```
-
 ## Undead Transformation Data
 
 ```java
@@ -730,7 +759,6 @@ BetterHorseKeys.UNDEAD_ARMOR_DATA
 BetterHorseKeys.UNDEAD_CHESTED
 BetterHorseKeys.UNDEAD_CHEST_CONTENTS
 ```
-
 > [!CAUTION]
 > Undead transformation keys preserve BetterHorses restoration state. Avoid modifying them unless your plugin intentionally integrates with the undead transformation system.
 
@@ -749,7 +777,6 @@ They use Bukkit's standard event system.
 
 ```java
 public class HorseListener implements Listener {
-
     @EventHandler
     public void onHorseSpawn(BetterHorseSpawnEvent event) {
         AbstractHorse horse = event.getHorse();
@@ -767,7 +794,6 @@ public class HorseListener implements Listener {
 > **Cancellable**
 
 Fired whenever BetterHorses handles the spawning of a BetterHorses mount, either from an item or through a natural spawn.
-
 ### Methods
 
 ```java
@@ -784,7 +810,6 @@ BetterHorseSpawnEvent.SpawnCause.NATURAL
 ```
 
 `getSourceItem()` may return `null` when the spawn has no source item.
-
 ### Example
 
 ```java
@@ -804,7 +829,6 @@ public void onHorseSpawn(BetterHorseSpawnEvent event) {
 > **Cancellable**
 
 Fired when a BetterHorses mount is about to be converted back into an item.
-
 ### Methods
 
 ```java
@@ -824,11 +848,9 @@ Cancelling prevents the corresponding BetterHorses despawn/conversion operation 
 ## `BetterHorseBreedEvent`
 
 > **Cancellable · Mutable**
-
 Fired after BetterHorses calculates the resulting stats of a newly bred foal but before those values are applied.
 
 Listeners may modify the resulting stats, gender, or trait.
-
 ### Mount Access
 
 ```java
@@ -855,7 +877,6 @@ void setGender(@NotNull String gender)
 @Nullable String getTrait()
 void setTrait(@Nullable String trait)
 ```
-
 ### Example
 
 ```java
@@ -875,23 +896,48 @@ Cancelling stops the corresponding BetterHorses breeding operation.
 
 > **Cancellable · Mutable**
 
-Fired before a BetterHorses horse item is neutered using:
-
-```text
-/horse neuter
-```
-
+Fired before a BetterHorses horse item is neutered using `/horse neuter`, or before a live mount is neutered through the Standard version's optional shears interaction.
 ### Methods
 
 ```java
 @NotNull Player getPlayer()
+@NotNull TargetType getTargetType()
+boolean isItem()
+boolean isEntity()
 
-@NotNull ItemStack getHorseItem()
+@Nullable ItemStack getHorseItem()
 void setHorseItem(@NotNull ItemStack horseItem)
+
+@Nullable AbstractHorse getHorse()
+@NotNull EquipmentSlot getHand()
 ```
 
-`setHorseItem(...)` allows listeners to replace the target item before the operation continues.
+`TargetType` is either `ITEM` or `ENTITY`. Check `isItem()` or `isEntity()` before using the corresponding target:
 
+- For item targets, `getHorseItem()` returns the item and `getHorse()` returns `null`.
+- For entity targets, `getHorse()` returns the live mount and `getHorseItem()` returns `null`.
+- `setHorseItem(...)` replaces an item target. Calling it for an entity target throws `IllegalStateException`.
+- `getHand()` identifies the interaction hand; the built-in interactions use `EquipmentSlot.HAND`.
+
+Existing item-only listeners must guard their target:
+
+```java
+@EventHandler
+public void onItemNeuter(BetterHorseNeuterEvent event) {
+    if (!event.isItem()) {
+        return;
+    }
+
+    ItemStack target = event.getHorseItem();
+    if (target == null) {
+        return;
+    }
+
+    // Apply item-specific checks here.
+}
+```
+
+The built-in live interaction dispatches the deprecated `BetterHorseEntityNeuterEvent` compatibility subtype once. It shares handlers and cancellation with `BetterHorseNeuterEvent`; new integrations should listen to the unified event and check the target type.
 ### Example
 
 ```java
@@ -903,7 +949,7 @@ public void onHorseNeuter(BetterHorseNeuterEvent event) {
 }
 ```
 
-Cancelling prevents the neutering operation from being applied.
+Cancelling prevents the neutering operation from being applied. For live shears neutering, cancellation also prevents tool wear and success feedback. Built-in neutering requires `horse-neutering.enabled`; the live shears interaction is currently implemented only in Standard.
 
 ---
 
@@ -915,13 +961,11 @@ Cancelling prevents the neutering operation from being applied.
 Fired when a rider attempts to activate a BetterHorses trait ability.
 
 Examples include abilities associated with traits such as:
-
 - Dash Boost
 - Hellmare
 - Ghost Horse
 
 The event supports all BetterHorses `AbstractHorse` mount types.
-
 ### Player
 
 ```java
@@ -943,7 +987,6 @@ Horse getHorse()
 ```
 
 `getHorse()` returns the mount as a Bukkit `Horse` when applicable, otherwise `null`.
-
 ### Trait
 
 ```java
@@ -969,9 +1012,49 @@ public void onAbilityUse(BetterHorseAbilityUseEvent event) {
 
 ---
 
+<a id="horse-trample-event"></a>
+## `HorseTrampleEvent`
+
+> **Cancellable · Mutable**
+
+Fired for each trample target before damage, knockback, or the hit cooldown is applied.
+
+### Methods
+
+```java
+@NotNull Player getPlayer()
+@NotNull Player getRider()
+@NotNull AbstractHorse getHorse()
+@NotNull LivingEntity getTarget()
+
+double getDamage()
+void setDamage(double damage)
+
+@NotNull Vector getKnockback()
+void setKnockback(@NotNull Vector knockback)
+
+int getCooldownTicks()
+void setCooldownTicks(int cooldownTicks)
+```
+
+`getPlayer()` and `getRider()` return the same rider. Damage must be finite and nonnegative, cooldown ticks must be nonnegative, and all knockback components must be finite; invalid setter values throw `IllegalArgumentException`.
+
+Knockback vectors are copied on input and output. To change knockback, pass the modified vector back through `setKnockback(...)`.
+
+```java
+@EventHandler
+public void onTrample(HorseTrampleEvent event) {
+    event.setDamage(event.getDamage() * 0.5);
+    event.setKnockback(event.getKnockback().multiply(0.5));
+}
+```
+
+Cancelling prevents damage, knockback, and the hit cooldown for that attempt. On Folia, the event runs on the region owning the rider, mount, and target; a pending hit is discarded if ownership changes before application.
+
+---
+
 <a id="usage-examples"></a>
 # 💡 Usage Examples
-
 ## Modify an In-World Mount
 
 ```java
@@ -979,18 +1062,19 @@ if (!(entity instanceof AbstractHorse horse)) {
     return;
 }
 
-BetterHorsesAPI.getBetterHorse(horse).ifPresent(betterHorse -> {
+BetterHorse betterHorse = BetterHorsesAPI.getBetterHorse(horse);
+if (betterHorse != null) {
     double currentSpeed = betterHorse.getSpeed();
     betterHorse.setSpeed(currentSpeed + 0.01);
-});
+}
 ```
 
 ---
-
 ## Read a Horse Item
 
 ```java
-BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
+BetterHorseItem horseItem = BetterHorsesAPI.getBetterHorse(item);
+if (horseItem != null) {
     horseItem.getHealth().ifPresent(health -> {
         // Use health
     });
@@ -998,7 +1082,7 @@ BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
     horseItem.getMountType().ifPresent(mountType -> {
         // Use mount type
     });
-});
+}
 ```
 
 ---
@@ -1006,9 +1090,10 @@ BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
 ## Change a Trait
 
 ```java
-BetterHorsesAPI.getBetterHorse(horse).ifPresent(betterHorse -> {
+BetterHorse betterHorse = BetterHorsesAPI.getBetterHorse(horse);
+if (betterHorse != null) {
     betterHorse.setTrait("hellmare");
-});
+}
 ```
 
 Remove it with:
@@ -1018,7 +1103,6 @@ betterHorse.setTrait(null);
 ```
 
 ---
-
 ## Apply Custom Texture Data
 
 ```java
@@ -1029,13 +1113,13 @@ HorseItemTextureData textureData = new HorseItemTextureData(
     "custom_horse_model"
 );
 
-BetterHorsesAPI.getBetterHorse(item).ifPresent(horseItem -> {
+BetterHorseItem horseItem = BetterHorsesAPI.getBetterHorse(item);
+if (horseItem != null) {
     horseItem.setTextureData(textureData);
-});
+}
 ```
 
 ---
-
 ## Convert an Item into a Mount
 
 ```java
@@ -1057,15 +1141,19 @@ if (horse == null) {
     return;
 }
 
-BetterHorsesAPI.callSpawnEvent(
-    horse,
-    item,
-    BetterHorseSpawnEvent.SpawnCause.ITEM
-);
+if (BetterHorsesAPI.callCancellableSpawnEvent(
+        horse,
+        item,
+        BetterHorseSpawnEvent.SpawnCause.ITEM)) {
+    horse.remove();
+    return;
+}
+
+// The spawn was accepted. Verify the original inventory slot,
+// then consume exactly one source item.
 ```
 
 ---
-
 ## Convert a Mount into an Item
 
 ```java
@@ -1095,10 +1183,8 @@ if (BetterHorsesAPI.callDespawnEvent(horse, result)) {
 ```
 
 ---
-
 <a id="important-api-notes"></a>
 # ⚠️ Important API Notes
-
 ### Conversion Is Non-Destructive
 
 `BetterHorsesAPI.toHorse(item, player)` does **not** consume the source item.
@@ -1106,7 +1192,6 @@ if (BetterHorsesAPI.callDespawnEvent(horse, result)) {
 `BetterHorsesAPI.toItem(horse, player)` does **not** remove the source entity.
 
 Your plugin remains responsible for inventory and entity removal.
-
 ### Conversion and Events Are Separate
 
 The conversion methods do not automatically fire `BetterHorseSpawnEvent` or `BetterHorseDespawnEvent`.
@@ -1114,11 +1199,14 @@ The conversion methods do not automatically fire `BetterHorseSpawnEvent` or `Bet
 Use:
 
 ```java
-BetterHorsesAPI.callSpawnEvent(...)
+BetterHorsesAPI.callCancellableSpawnEvent(...)
 BetterHorsesAPI.callDespawnEvent(...)
 ```
 
-when your custom mechanics should participate in BetterHorses' event system.
+when your custom mechanics should participate in BetterHorses' event system. Both helpers return `true` when cancelled. A custom spawn must then remove its newly spawned mount and retain the source item; a custom despawn must retain the source mount and discard the uncommitted result item.
+### Handle Nullable Wrappers
+
+`BetterHorsesAPI.getBetterHorse(horse)` returns a nullable `BetterHorse`, and `BetterHorsesAPI.getBetterHorse(item)` returns a nullable `BetterHorseItem`. Check for `null` before using either wrapper. These wrapper lookups do not return `Optional`.
 
 ### Handle `Optional` Values
 
@@ -1135,7 +1223,6 @@ BetterHorseItem.getMountType()
 ```
 
 Handle the returned `Optional` rather than assuming the metadata is always present.
-
 ### Handle Nullable Conversion Results
 
 Both conversion operations may fail:
@@ -1146,7 +1233,6 @@ Both conversion operations may fail:
 ```
 
 Always verify the returned value before continuing.
-
 ### Prefer API Wrappers Over Direct PDC Access
 
 For example:
@@ -1167,7 +1253,6 @@ because `BetterHorse#setSpeed(...)` synchronizes the Bukkit attribute and Better
 
 <a id="common-imports"></a>
 # 📦 Common Imports
-
 ## Core API
 
 ```java
@@ -1176,8 +1261,8 @@ import me.luisgamedev.betterhorses.api.BetterHorse;
 import me.luisgamedev.betterhorses.api.BetterHorseItem;
 import me.luisgamedev.betterhorses.api.BetterHorseKeys;
 import me.luisgamedev.betterhorses.api.HorseItemTextureData;
+import me.luisgamedev.betterhorses.utils.SupportedMountType;
 ```
-
 ## Events
 
 ```java
@@ -1186,12 +1271,27 @@ import me.luisgamedev.betterhorses.api.events.BetterHorseDespawnEvent;
 import me.luisgamedev.betterhorses.api.events.BetterHorseBreedEvent;
 import me.luisgamedev.betterhorses.api.events.BetterHorseNeuterEvent;
 import me.luisgamedev.betterhorses.api.events.BetterHorseAbilityUseEvent;
+import me.luisgamedev.betterhorses.api.events.HorseTrampleEvent;
 ```
 
 ---
 
 <a id="compatibility"></a>
 # 🔒 Compatibility
+
+### Calling Thread and Folia Ownership
+
+Entity and inventory operations must run on their owning server thread. On Standard Bukkit/Spigot/Paper, use the main server thread. On Folia, use the relevant entity or region scheduler and access only entities and inventories owned by that thread.
+
+In particular:
+
+- `toHorse(item, player)` must run on the supplied player's owning thread.
+- `toItem(horse, ownerOverride)` must run on the mount's owning thread.
+- Folia conversion calls made from the wrong region throw `IllegalStateException`.
+- Wrapper reads/writes, inventory insertion, entity removal, and manual event dispatch must also respect ownership.
+- `refreshShaders(player)` is explicitly safe from any thread; this does not make the other API methods thread-safe.
+
+The examples on this page assume the correct calling thread. On Folia, schedule through `Entity#getScheduler()` or the appropriate region scheduler rather than Bukkit's main-thread scheduler.
 
 The public API should be preferred over directly accessing BetterHorses internal implementation classes.
 

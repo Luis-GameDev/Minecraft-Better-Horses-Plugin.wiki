@@ -3,7 +3,6 @@
 Spawns the mount stored in the horse item held in your **main hand**.
 
 **Permission:** `betterhorses.spawn.command` — enabled by default.
-
 ## Usage
 
 ```text
@@ -14,4 +13,4 @@ The mount appears at your location with its saved data. The horse item is consum
 
 You can also right-click with the item when `settings.allow-rightclick-spawn` is enabled. This requires `betterhorses.spawn.rightclick`.
 
-To store the mount again, use [/horse despawn](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/horse-despawn).
+To store the mount again, use [/horse despawn](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_despawn).

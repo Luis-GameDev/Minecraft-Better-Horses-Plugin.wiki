@@ -5,7 +5,6 @@ Displays diagnostic information about your held item and the mount you are ridin
 You can abuse this command as an alternative way to check a horses stats, eliminating the need to despawn it.
 
 **Permission:** `betterhorses.info` — enabled by default.
-
 ## Enable Debug Mode
 
 This command is only available when debug mode is enabled in `config.yml`:
@@ -15,8 +14,7 @@ debug:
   enabled: true
 ```
 
-Save the file and use [/horse reload](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/horse-reload).
-
+Save the file and use [/horse reload](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_reload).
 ## Usage
 
 ```text

@@ -48,9 +48,9 @@
 ---
 
 ### Developer API
-- [**Integration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
-- [**Methods**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
-- [**Classes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
-- [**Events**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/work_in_progress)
+- [**Integration**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/API#usage-examples)
+- [**Methods**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/API#betterhorses-api)
+- [**Classes**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/API#better-horse)
+- [**Events**](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/API#events)
 
 <br>

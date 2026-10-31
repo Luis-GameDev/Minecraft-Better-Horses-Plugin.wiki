@@ -4,7 +4,6 @@ BetterHorses comes with a fully permission-based system, allowing you to control
 Permissions for a specific feature only apply when the feature is enabled.
 
 ---
-
 ## Permission Overview
 
 | Permission | Description | Default |
@@ -15,7 +14,6 @@ Permissions for a specific feature only apply when the feature is enabled.
 | `betterhorses.spawn.*` | Grants access to all spawn methods | `true` |
 
 ---
-
 # Basic Permissions
 
 These control the core horse interaction mechanics.
@@ -29,21 +27,20 @@ These control the core horse interaction mechanics.
 | `betterhorses.leash` | Allows leashing horses | `true` |
 
 ---
-
 # Feature Permissions
 
 These control special plugin features.
 
 | Permission | Description | Default |
 |---|---|---|
-| `betterhorses.bypass` | Allows riding horses owned by other players | `false` |
+| `betterhorses.bypass` | Allows riding horses owned by other players and bypasses ownership checks for the Standard version's shears-neutering interaction | `op` |
 | `betterhorses.trample` | Allows the horse trample feature | `true` |
 | `betterhorses.spawn.rightclick` | Allows spawning horses via right-clicking horse items | `true` |
 | `betterhorses.training` | Allows training horses | `true` |
-| `betterhorses.cooldown.bypass` | Bypasses breeding cooldowns | `true` |
+| `betterhorses.cooldown.bypass` | Bypasses breeding cooldowns | `false` |
+| `betterhorses.inspect` | Allows private horse inspection by sneaking and right-clicking with an empty main hand; Standard version only | `true` |
 
 ---
-
 # Rider Bonuses
 
 These permissions affect the rider while mounted.
@@ -56,7 +53,6 @@ These permissions affect the rider while mounted.
 ---
 
 # Trait Permissions
-
 ## Global Trait Permissions
 
 | Permission | Description | Default |
@@ -65,11 +61,9 @@ These permissions affect the rider while mounted.
 | `betterhorses.trait.receive` | Allows receiving traited horses through breeding | `true` |
 
 ---
-
 ## Individual Trait Permissions
 
 These permissions allow the usage of specific traits.
-
 | Permission | Description | Default |
 |---|---|---|
 | `betterhorses.trait.hellmare` | Allows the Hellmare trait | `true` |
@@ -80,9 +74,10 @@ These permissions allow the usage of specific traits.
 | `betterhorses.trait.ghosthorse` | Allows the Ghosthorse trait | `true` |
 | `betterhorses.trait.heavenhooves` | Allows the Heavenhooves trait | `true` |
 | `betterhorses.trait.undead` | Allows the Undead trait | `true` |
-
+| `betterhorses.trait.frosthooves` | Allows the Frosthooves trait | `true` |
+| `betterhorses.trait.skyburst` | Allows the Skyburst trait | `true` |
+| `betterhorses.trait.revenantcurse` | Allows the Revenant Curse trait | `true` |
 ---
-
 # Command Permissions
 
 These permissions control command access.
@@ -90,7 +85,7 @@ These permissions control command access.
 | Permission | Description | Default |
 |---|---|---|
 | `betterhorses.info` | Allows `/horse info` | `true` |
-| `betterhorses.neuter` | Allows `/horse neuter` | `true` |
+| `betterhorses.neuter` | Allows `/horse neuter` and the optional shears-neutering interaction in the Standard version | `true` |
 | `betterhorses.create` | Allows `/horsecreate` | `op` |
 | `betterhorses.reload` | Allows `/horse reload` | `op` |
 | `betterhorses.spawn.command` | Allows `/horse spawn` | `true` |
@@ -99,11 +94,9 @@ These permissions control command access.
 ---
 
 # Wildcards
-
 ## `betterhorses.*`
 
 Grants:
-
 ```text
 betterhorses.mount
 betterhorses.feed
@@ -127,9 +120,16 @@ betterhorses.trait.kickback
 betterhorses.trait.ghosthorse
 betterhorses.trait.heavenhooves
 betterhorses.trait.undead
+betterhorses.trait.frosthooves
+betterhorses.trait.skyburst
+betterhorses.trait.revenantcurse
 betterhorses.info
+betterhorses.inspect
 betterhorses.neuter
 betterhorses.create
 betterhorses.reload
 betterhorses.spawn.command
 betterhorses.despawn
+```
+
+`betterhorses.inspect` is included only in the Standard version.

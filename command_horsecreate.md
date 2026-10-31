@@ -3,7 +3,6 @@
 Creates a custom horse item in your inventory.
 
 **Permission:** `betterhorses.create` — operators by default.
-
 ## Usage
 
 ```text
@@ -24,8 +23,7 @@ Creates a custom horse item in your inventory.
 | `mounttype` | An enabled type, such as `horse`, `donkey`, or `skeleton_horse`. Defaults to `horse`. |
 | `neutered` | `true` or `false`. Defaults to `false`. |
 
-Arguments must stay in order. Supply earlier optional arguments when specifying later ones. Use Tab completion for available values.
-
+Arguments must stay in order. Each optional argument accepts `null` (case-insensitive) to use its default value, just as if it were omitted. This lets you keep earlier optional arguments at their defaults while specifying later ones. Use Tab completion for available values.
 ## Example
 
 ```text
@@ -34,6 +32,5 @@ Arguments must stay in order. Supply earlier optional arguments when specifying 
 
 Creates an adult horse item named Ember with the Hellmare trait. The trait system and selected trait must be enabled.
 
-Hold the item and use [/horse spawn](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/horse-spawn) to spawn it.
-
+Hold the item and use [/horse spawn](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_spawn) to spawn it.
 See [Traits](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/traits) and [Mount Configuration](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/config.yml#mount-types).

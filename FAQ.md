@@ -17,7 +17,6 @@ BetterHorses expands Minecraft's horse system with improved breeding, stored hor
 Yes. You can find the source code [here](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin).
 
 ---
-
 ### Which mount types are supported?
 
 BetterHorses currently supports:
@@ -26,15 +25,15 @@ BetterHorses currently supports:
 - Skeleton Horses
 - Zombie Horses
 - Camels
+- Llamas
 - Mules
 - Donkeys
 
-Camels are disabled by default and can be enabled in the config.
+Camels and llamas are disabled by default and can be enabled in the config.
 
 ---
 
 ## Feeding & Breeding
-
 ### Why can't I feed my horse?
 
 This usually happens because the horse recently bred.
@@ -46,7 +45,6 @@ Male horses have no breeding cooldown by default.
 You can change this behavior in the config.
 
 ---
-
 ### Why are my horses not breeding?
 
 Common reasons:
@@ -67,7 +65,6 @@ Yes.
 The breeding cooldown continues ticking down even if the horse was converted into an item.
 
 ---
-
 ### Can neutered horses breed?
 
 No.
@@ -85,18 +82,16 @@ Traits are not inherited from the parents. Every newly bred horse has its own ch
 ---
 
 ## Traits
-
 ### What are traits?
 
 Traits are genetic mutations that give horses active or passive abilities.
 
 Examples include movement boosts, special effects, passive bonuses, or unique transformation mechanics.
 
-You can learn more about traits here:  
+You can learn more about traits here:
 https://discord.com/channels/1364565394345562132/1373765593341100062
 
 ---
-
 ### Why does my horse not have a trait?
 
 Traits are chance-based.
@@ -117,7 +112,6 @@ Yes.
 You can disable the entire trait system or disable individual traits in the config.
 
 ---
-
 ### Can players be restricted from using traits?
 
 Yes.
@@ -135,10 +129,9 @@ Individual traits also have their own permissions.
 ---
 
 ## Horse Size & Stats
-
 ### Why are my horses so big?
 
-By default, BetterHorses can make fully grown horses up to `30%` bigger than vanilla horses.
+On servers with size-scaling support, BetterHorses uses a fully grown baseline size `30%` larger than vanilla by default. The separate random-size feature adds up to `10%` variation in either direction, so the default fully grown size can be approximately `17%` to `43%` larger than vanilla.
 
 This can be adjusted in the config:
 
@@ -147,7 +140,15 @@ horse-growth-settings:
   max-size: 1.3
 ```
 
-Set it to `1.0` if you want vanilla-sized adult horses.
+For vanilla-sized adult horses, set the baseline to `1.0` and disable individual size variation:
+
+```yaml
+horse-growth-settings:
+  max-size: 1.0
+
+random-size-factor:
+  enabled: false
+```
 
 ---
 
@@ -160,8 +161,9 @@ horse-growth-settings:
   enabled: false
 ```
 
----
+Individual random-size variation is independent of custom growth. Set `random-size-factor.enabled` to `false` as well if you also want to disable that variation.
 
+---
 ### Why do speed and jump values look weird?
 
 By default, Minecraft internally stores horse speed and jump strength as raw values.
@@ -185,7 +187,6 @@ stats:
 ---
 
 ## Horse Items
-
 ### What is a horse item?
 
 A horse item is an item that stores a horse and its data.
@@ -208,7 +209,6 @@ It can include:
 
 
 ---
-
 ### Can I change the horse item material?
 
 Yes.
@@ -236,7 +236,6 @@ BetterHorses supports:
 These can be configured in the `settings.texture` section.
 
 ---
-
 ### Can players spawn horses by right-clicking horse items?
 
 Yes, if enabled:
@@ -255,7 +254,6 @@ betterhorses.spawn.rightclick
 ---
 
 ## Commands & Permissions
-
 ### Why can’t a player use a BetterHorses command?
 
 They may be missing the required permission.
@@ -293,7 +291,6 @@ debug:
 ---
 
 ## Mount Protection
-
 ### Can players ride other players' horses?
 
 By default, this depends on your config.
@@ -314,7 +311,6 @@ betterhorses.bypass
 ```
 
 ---
-
 ### Can riders be made invulnerable?
 
 Yes.
@@ -356,7 +352,6 @@ training:
 ```
 
 ---
-
 ### Why does training progress not show on horse items?
 
 Check if training lore is enabled:
@@ -378,7 +373,6 @@ Also make sure the horse item lore layout includes training entries.
 Trample allows mounted horses to damage and knock back entities they run through.
 
 ---
-
 ### Why does trample not work?
 
 Check:
@@ -392,7 +386,6 @@ Check:
 ---
 
 ## Compatibility
-
 ### Does BetterHorses work on Paper and Spigot?
 
 BetterHorses is designed to support both Paper and Spigot where possible.
@@ -400,7 +393,6 @@ BetterHorses is designed to support both Paper and Spigot where possible.
 Some features may require Paper or newer Minecraft versions, such as custom growth scaling.
 
 ---
-
 ### Why does a feature work on Paper but not on Spigot?
 
 Some Bukkit/Paper APIs are different.
@@ -412,7 +404,6 @@ Check the console for errors and make sure you are using a compatible server ver
 ---
 
 ## Troubleshooting
-
 ### My horse item does not spawn a horse. What can I do?
 
 Check:
@@ -424,7 +415,6 @@ Check:
 - The item data was not manually edited or corrupted
 
 ---
-
 ### My horse disappeared. What can I do?
 
 If the horse was despawned, it should be stored in the horse item.

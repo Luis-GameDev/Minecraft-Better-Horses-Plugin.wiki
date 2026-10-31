@@ -3,7 +3,6 @@
 Converts the mount you are currently riding into a horse item, preserving its stats, training, traits, equipment, and other saved data.
 
 **Permission:** `betterhorses.despawn` — enabled by default.
-
 ## Usage
 
 ```text
@@ -16,6 +15,5 @@ The mount type must be enabled. When `settings.restrict-mounting-to-owner` is en
 
 Chest-carrying mounts require `settings.allow-chested-mount-despawn: true`.
 
-Use [/horse spawn](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/horse-spawn) to restore the mount.
-
+Use [/horse spawn](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_spawn) to restore the mount.
 See [Chested Mount Despawn](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/config.yml#chested-mount-despawn).

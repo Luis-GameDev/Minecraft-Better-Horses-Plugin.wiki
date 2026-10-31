@@ -131,5 +131,3 @@ betterhorses.reload
 betterhorses.spawn.command
 betterhorses.despawn
 ```
-
-`betterhorses.inspect` is included only in the Standard version.

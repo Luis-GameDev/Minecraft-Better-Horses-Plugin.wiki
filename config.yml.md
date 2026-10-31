@@ -5,7 +5,20 @@ This page explains the `config.yml` file of BetterHorses.
 The config controls horse stats, breeding mutations, mount types, horse items, traits, training, trample, cooldowns, and gameplay features.
 
 ---
+## World Filter
 
+```yaml
+world-filter:
+  mode: BLACKLIST
+  worlds:
+    - PlaceholderWorld
+```
+
+Controls which worlds can use BetterHorses. `BLACKLIST` disables the listed worlds; `WHITELIST` enables only the listed worlds.
+
+Entries accept world names or UUIDs, ignoring case. BetterHorses commands are hidden and blocked in disabled worlds.
+
+---
 ## Stats Display
 
 ```yaml
@@ -19,12 +32,10 @@ Controls how horse stats are displayed in horse item lore.
 |---|---|
 | `RAW` | Shows internal Minecraft values for speed and jump strength.|
 | `BLOCKS` | Converts speed to blocks per second and jump strength to jump height in blocks.|
-
 <img width="495" height="373" alt="image" src="https://github.com/user-attachments/assets/82562077-a6b5-4e48-9e91-964e002c9932" />
 <img width="492" height="377" alt="image" src="https://github.com/user-attachments/assets/387a74c7-4390-4a39-b86e-59f61a71628e" />
 
 ---
-
 ## Command Aliases
 
 ```yaml
@@ -47,7 +58,61 @@ debug:
 When enabled, BetterHorses writes detailed debug logs to console and enables `/horse info`.
 
 ---
+## Horse Inspection
 
+**Standard version only.**
+
+```yaml
+horse-inspection:
+  enabled: true
+  duration-seconds: 10
+  height-offset: 0.5
+  view-range: 16
+```
+
+Sneak and right-click a supported mount with an empty main hand to view its stats. Requires `betterhorses.inspect`.
+
+Only the inspecting player sees the display. It follows the mount and is not saved to the world. Inspections close before mounting or breeding and are unavailable during love mode.
+
+| Option | Description |
+|---|---|
+| `enabled` | Enables private inspection. Defaults to `true`. |
+| `duration-seconds` | How long the display remains visible. |
+| `height-offset` | Additional height above the mount's passenger position, from `0` to `8` blocks. |
+| `view-range` | Maximum distance before the display closes, from `1` to `64` blocks. |
+
+Text and colors are configured under `horse-inspection` in `language.yml`.
+
+---
+## Horse Neutering
+
+```yaml
+horse-neutering:
+  enabled: true
+  shears-enabled: false
+```
+
+`enabled` is available in both versions. Setting it to `false` blocks all new neutering throughout the plugin. After `/horse reload`, `/horse neuter` is removed from available commands, help, and tab completion. Existing neutered mounts keep their permanent status.
+
+`shears-enabled` belongs to the **Standard version only** and defaults to `false`. When enabled, players can sneak and right-click their tamed mount with shears in the main hand. Requires `betterhorses.neuter`; `betterhorses.bypass` allows using it on another owner's mount. Normal durability rules apply, including Unbreaking, unbreakable tools, and Creative mode.
+
+See [/horse neuter](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/command_neuter).
+
+---
+## Postprocessing Shaders
+
+```yaml
+postprocessing-shaders:
+  enabled: false
+  default-namespace: minecraft
+  rules: {}
+```
+
+Optional client screen effects. Requires Minecraft **26.3** and the supported Paper/Folia post-effects API. It remains inactive on unsupported servers.
+
+See [Postprocessing Shaders](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/postprocessing‐shaders) for rule syntax, conditions, and resource-pack requirements.
+
+---
 ## Mutation Factor
 
 ```yaml
@@ -62,7 +127,6 @@ Controls how much a child mount can mutate when bred.
 Example: `health: 3.0` means the child can have up to `±3 HP` compared to the average health of both parents.
 
 Each supported mount type can also have separate mutation settings:
-
 ```yaml
 mutation-factor:
   skeleton-horses:
@@ -77,6 +141,10 @@ mutation-factor:
     health: 3.0
     speed: 0.05
     jump: 0.05
+  llamas:
+    health: 3.0
+    speed: 0.05
+    jump: 0.05
   mules:
     health: 3.0
     speed: 0.05
@@ -88,7 +156,6 @@ mutation-factor:
 ```
 
 ---
-
 ## Max Stats
 
 ```yaml
@@ -98,7 +165,7 @@ max-stats:
   jump: 1.2
 ```
 
-Defines the highest stats mounts can reach.
+Defines the highest base stats offspring can receive at birth. Training bonuses are applied separately and can exceed these limits.
 
 Each supported mount type can have separate limits.
 
@@ -108,8 +175,9 @@ Each supported mount type can have separate limits.
 
 Horse items are the items players receive when despawning a mount. They store the mount’s stats, gender, trait, training progress, texture data, and other BetterHorses data.
 
----
+In the following horse-item and general-settings sections, examples without their parent section are fragments of the existing `settings` section. Individual texture fields belong under `settings.texture`, and lore entries belong inside `settings.horse-item-lore-layout`.
 
+---
 ## Horse Item Material
 
 ```yaml
@@ -129,7 +197,6 @@ settings:
 Use any valid Bukkit material name.
 
 ---
-
 ## Horse Item Texture / Model Settings
 
 ```yaml
@@ -143,7 +210,6 @@ settings:
 ```
 
 This section controls custom resource pack integration for horse items.
-
 | Option | Description |
 |---|---|
 | `custom-model-data` | Applies CustomModelData to the horse item. |
@@ -152,7 +218,6 @@ This section controls custom resource pack integration for horse items.
 | `model-string` | Stores a custom model string. |
 
 ---
-
 ## CustomModelData
 
 ```yaml
@@ -196,7 +261,6 @@ cit-string: ""
 ```
 
 ---
-
 ## Model String
 
 ```yaml
@@ -208,7 +272,6 @@ Stores a custom model identifier on the horse item.
 Leave empty to disable it.
 
 ---
-
 ## Override Texture Data
 
 ```yaml
@@ -225,7 +288,6 @@ Controls whether config-defined texture data should override texture data stored
 Use `true` if you want all horse items to always use the same configured appearance.
 
 ---
-
 ## Horse Item Lore Layout
 
 ```yaml
@@ -248,7 +310,6 @@ settings:
 ```
 
 Controls which lore lines are shown on horse items and in what order.
-
 | Entry | Description |
 |---|---|
 | `gender` | Shows the mount gender. |
@@ -265,7 +326,6 @@ Controls which lore lines are shown on horse items and in what order.
 | `blank` | Adds an empty lore line. |
 
 ---
-
 ## Custom Literal Lore Lines
 
 You can add custom lore lines using:
@@ -304,7 +364,6 @@ Example:
 ```
 
 ---
-
 # Mount Types
 
 ```yaml
@@ -313,6 +372,7 @@ settings:
     skeleton-horses: true
     zombie-horses: true
     camels: false
+    llamas: false
     mules: true
     donkeys: true
 ```
@@ -324,13 +384,13 @@ Controls which mount types BetterHorses should manage.
 | `skeleton-horses` | Enables skeleton horse support. |
 | `zombie-horses` | Enables zombie horse support. |
 | `camels` | Enables camel support. |
+| `llamas` | Enables llama support. |
 | `mules` | Enables mule support. |
 | `donkeys` | Enables donkey support. |
 
 Normal horses are always supported.
 
 ---
-
 ## Chested Mount Despawn
 
 ```yaml
@@ -344,7 +404,6 @@ When enabled, the chest and its contents are stored in the horse item and restor
 This feature is disabled by default to prevent this from being abused as an advanced storage method.
 
 ---
-
 ## Breeding Settings
 
 ```yaml
@@ -362,14 +421,13 @@ male-ignore-cooldown: true
 Set cooldown to `0` to disable breeding cooldowns.
 
 ---
-
 ## Mount Ownership
 
 ```yaml
 restrict-mounting-to-owner: false
 ```
 
-If enabled, only the owner of a tamed mount can ride it.
+If enabled, mounting and despawning a tamed mount are restricted to its owner. Players with `betterhorses.bypass` can bypass the riding restriction; `/horse despawn` still requires ownership.
 
 ---
 
@@ -380,8 +438,6 @@ mountable-skeleton-horses: true
 ```
 
 Makes skeleton horses mountable like vanilla horses, including skeleton horses spawned from spawn eggs.
-
-Artifica
 
 ---
 
@@ -394,7 +450,6 @@ allow-rightclick-spawn: true
 Allows players to spawn stored horse items by right-clicking them.
 
 ---
-
 ## Rider Invulnerability
 
 ```yaml
@@ -416,7 +471,6 @@ Fixes a vanilla issue where mounted horses cannot smoothly climb from path block
 Only applies to mounted horses.
 
 ---
-
 ## Mounted Damage Boost
 
 ```yaml
@@ -431,19 +485,31 @@ Example: `25.0` means the rider deals `25%` more melee damage while mounted.
 
 ---
 
-## Sand Slowness
+## Block Speed Effects
 
 ```yaml
-sand-slowness:
-  enabled: false
+settings:
+  block-speed-effects:
+    enabled: false
+    entries:
+      - block: SAND
+        effect: SLOWNESS_II
+        mount-type: horse
+      - block: RED_SAND
+        effect: SLOWNESS_II
+        mount-type: horse
+      - block: SUSPICIOUS_SAND
+        effect: SLOWNESS_II
+        mount-type: horse
 ```
 
-Applies Slowness II to mounted horses while walking on sand.
+Applies the configured speed or slowness effect while a ridden mount stands on a matching block. The default entries affect normal horses; add entries for other enabled mount types as needed.
 
-This affects all supported mount types except camels.
+Supported effects are `SLOWNESS_I`, `SLOWNESS_II`, `SPEED_I`, `SPEED_II`, and `SPEED_III`. The old `sand-slowness` setting is no longer used.
+
+See [Block Speed Effects](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/block‐speed‐effects).
 
 ---
-
 ## Trait Particle Indicator
 
 ```yaml
@@ -455,7 +521,6 @@ Shows particles around traited horses.
 Disabling this can slightly improve performance.
 
 ---
-
 ## Cooldown Display
 
 ```yaml
@@ -474,25 +539,26 @@ Controls how trait cooldowns are displayed.
 | `show-hotbar-indicator` | Shows cooldown above the hotbar. |
 
 ---
-
 # Horse Growth Settings
 
 ```yaml
 horse-growth-settings:
   enabled: true
   time-until-adult: 3
+  ride-and-breed-threshhold: 7
   max-size: 1.3
 ```
 
 Controls custom horse growth.
 
-This feature only works on Paper `1.20.6+` with Java `21+`.
+Java `21+` is required. Visible size scaling requires the server's `SCALE` attribute, which is unavailable on Minecraft `1.20.4`.
 
 | Option | Description |
 |---|---|
 | `enabled` | Enables custom growth scaling. |
-| `time-until-adult` | Time in minutes until a mount is fully grown. |
-| `max-size` | Final scale of an adult mount. |
+| `time-until-adult` | Minutes from newborn stage 1 to fully grown stage 10, through nine equal time intervals. Growth pauses while occupied. |
+| `ride-and-breed-threshhold` | Growth stage at which riding and breeding become possible. Defaults to `7`; growth continues to stage 10. |
+| `max-size` | Stage-10 baseline size before individual random-size variation. |
 
 Example:
 
@@ -500,10 +566,30 @@ Example:
 max-size: 1.3
 ```
 
-Adult mounts are `30%` larger than vanilla size.
+The stage-10 baseline is `30%` larger than vanilla size. Individual random-size variation is applied afterward.
+
+Additional growth toggles for optional mount types belong under `horse-growth-settings.mount-types`. Their general support must also be enabled.
+
+See [Horse Growth](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/Growth).
 
 ---
+## Individual Random Size
 
+This is a separate top-level section:
+
+```yaml
+random-size-factor:
+  enabled: true
+  factor: 0.1
+```
+
+Enabled by default. A factor of `0.1` allows each mount to be up to `10%` smaller or larger than its growth-calculated size. The effective factor is bounded to `0.0`–`0.99`.
+
+Each mount receives its own persistent multiplier, saved on the mount and its horse item. Missing values are assigned once; foals receive independent values rather than inheriting their parents' size. The multiplier is applied after the growth-stage calculation and is not displayed in item lore or the inspection display.
+
+Changing `factor` affects new assignments. Disabling the feature retains saved values for later reuse. It also works with vanilla aging when custom growth is disabled; visible variation requires the `SCALE` attribute.
+
+---
 # Trample
 
 ```yaml
@@ -526,6 +612,7 @@ trample:
     skeleton-horses: true
     zombie-horses: true
     camels: false
+    llamas: false
     mules: false
     donkeys: false
 ```
@@ -533,7 +620,6 @@ trample:
 Controls which mount types can use trample.
 
 ---
-
 ## Trample Settings
 
 ```yaml
@@ -546,7 +632,6 @@ affect-mobs: true
 hit-angle-degrees: 90.0
 min-speed: 0.15
 ```
-
 | Option | Description |
 |---|---|
 | `damage` | Damage dealt to trampled entities. |
@@ -558,10 +643,9 @@ min-speed: 0.15
 | `hit-angle-degrees` | Forward cone angle for detecting targets. |
 | `min-speed` | Minimum movement speed required. |
 
-Set `min-speed` to `0` to disable the speed requirement.
+Set `min-speed` to `0` to remove the minimum speed threshold. The mount must still move.
 
 ---
-
 # Traits
 
 ```yaml
@@ -574,7 +658,6 @@ Master toggle for the trait system.
 If this is set to `false`, all traits are disabled.
 
 ---
-
 ## Common Trait Options
 
 Most traits use these options:
@@ -590,7 +673,6 @@ Most traits use these options:
 | `strength` | Strength of the effect. |
 
 ---
-
 ## Trait Chance
 
 Example:
@@ -608,25 +690,21 @@ Means `0.5%`.
 | `0.001` | `0.1%` |
 
 ---
-
 ## Available Traits
-
 | Trait | Description |
 |---|---|
-| `hellmare` | Leaves a trail of fire when activated. |
-| `fireheart` | Is immune to fire. |
+| `hellmare` | Sets nearby living entities on fire while active. |
+| `fireheart` | Applies Fire Resistance to the horse and rider while ridden. |
 | `dashboost` | Becomes significantly faster when activated. |
-| `featherhooves` | Has permanent slowfalling effect. |
+| `featherhooves` | Applies Slow Falling to the horse and rider while ridden. |
 | `frosthooves` | Turns nearby water into ice. |
-| `kickback` | Knocks nearby enemies away when activated. |
+| `kickback` | Knocks nearby living entities away when activated. |
 | `ghosthorse` | Becomes invisible when pressed. |
-| `skyburst` | Knocks nearby enemies in the air when jumping. |
-| `revenantcurse` | Paralyzes attackers when activated. |
-| `undead` | Transforms into a skeleton horse on death. |
-| `heavenhooves` | Can fly like flappy bird. |
-
+| `skyburst` | Launches nearby living entities upward when landing after a jump. |
+| `revenantcurse` | Applies Blindness, Nausea, and Slowness to direct attackers while active. |
+| `undead` | Transforms into a skeleton horse instead of dying from a fatal hit. |
+| `heavenhooves` | Replaces jumps with upward and forward boosts and grants Slow Falling. |
 ---
-
 ## Undead Trait
 
 ```yaml
@@ -638,12 +716,11 @@ undead:
   transform-back-animation: true
 ```
 
-The Undead trait allows a mount to transform into a skeleton horse on death.
+The Undead trait allows a non-skeleton mount to transform into a skeleton horse instead of dying from a fatal hit. The skeleton form can still take damage and die.
 
 The transformed skeleton horse can be changed back using the configured item.
 
 ---
-
 # Training
 
 ```yaml
@@ -668,8 +745,9 @@ training:
 Controls whether training progress is shown on horse item lore.
 
 ---
-
 ## Training Progress Bar
+
+The following fragment belongs under `training.lore`:
 
 ```yaml
 progress-bar:
@@ -685,8 +763,9 @@ progress-bar:
 | `combine-all-complete` | Combines all finished categories into one complete message. |
 
 ---
-
 ## Riding Training
+
+The following fragment belongs under `training.categories`:
 
 ```yaml
 riding:
@@ -703,8 +782,9 @@ Riding training increases speed.
 | `bonus-percent-per-progress-percent` | Speed bonus gained per 1% progress. |
 
 ---
-
 ## Brushing Training
+
+The following fragment belongs under `training.categories`:
 
 ```yaml
 brushing:
@@ -717,7 +797,6 @@ brushing:
 ```
 
 Brushing training increases jump strength.
-
 | Option | Description |
 |---|---|
 | `item` | Item used for brushing. |
@@ -727,8 +806,9 @@ Brushing training increases jump strength.
 | `bonus-percent-per-progress-percent` | Jump bonus gained per 1% progress. |
 
 ---
-
 ## Feeding Training
+
+The following fragment belongs under `training.categories`:
 
 ```yaml
 feeding:
@@ -744,6 +824,8 @@ Feeding training increases max health.
 
 ## Food Values
 
+The following fragment belongs under `training.categories.feeding`:
+
 ```yaml
 food-values:
   WHEAT: 1.0
@@ -756,10 +838,9 @@ food-values:
   ENCHANTED_GOLDEN_APPLE: 8.0
 ```
 
-Controls how much training value each food item gives.
+Controls how much training value each food item gives after a successful feed. The mount must accept the food and feeding must cause an actual effect. Adding a food value does not make a mount accept that food; for example, plain carrots do not count for normal horses.
 
 ---
-
 # Recommended Defaults
 
 For a mostly vanilla-friendly setup:

@@ -426,6 +426,7 @@ Placeholders are specific to the field being formatted. For example, item names 
 
 ---
 # Notes
+- The listed placeholders are only available in the betterhorses configuration and are not accessible via PlaceholderAPI directly.
 - You can use both `&` color codes and MiniMessage together.
 - MiniMessage is recommended for modern formatting.
 - PlaceholderAPI placeholders work only if PlaceholderAPI is installed.

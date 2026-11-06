@@ -5,7 +5,6 @@ Permissions for a specific feature only apply when the feature is enabled.
 
 ---
 ## Permission Overview
-
 | Permission | Description | Default |
 |---|---|---|
 | `betterhorses.*` | Grants access to all BetterHorses permissions | `op` |
@@ -17,7 +16,6 @@ Permissions for a specific feature only apply when the feature is enabled.
 # Basic Permissions
 
 These control the core horse interaction mechanics.
-
 | Permission | Description | Default |
 |---|---|---|
 | `betterhorses.mount` | Allows mounting horses | `true` |
@@ -30,16 +28,14 @@ These control the core horse interaction mechanics.
 # Feature Permissions
 
 These control special plugin features.
-
 | Permission | Description | Default |
 |---|---|---|
-| `betterhorses.bypass` | Allows riding horses owned by other players and bypasses ownership checks for the Standard version's shears-neutering interaction | `op` |
+| `betterhorses.bypass` | Allows riding horses owned by other players and bypasses ownership checks for the shears-neutering interaction | `op` |
 | `betterhorses.trample` | Allows the horse trample feature | `true` |
 | `betterhorses.spawn.rightclick` | Allows spawning horses via right-clicking horse items | `true` |
 | `betterhorses.training` | Allows training horses | `true` |
 | `betterhorses.cooldown.bypass` | Bypasses breeding cooldowns | `false` |
-| `betterhorses.inspect` | Allows private horse inspection by sneaking and right-clicking with an empty main hand; Standard version only | `true` |
-
+| `betterhorses.inspect` | Allows private horse inspection by sneaking and right-clicking with an empty main hand | `true` |
 ---
 # Rider Bonuses
 
@@ -51,7 +47,6 @@ These permissions affect the rider while mounted.
 | `betterhorses.rider.damageboost` | Enables mounted damage boost | `true` |
 
 ---
-
 # Trait Permissions
 ## Global Trait Permissions
 
@@ -62,7 +57,6 @@ These permissions affect the rider while mounted.
 
 ---
 ## Individual Trait Permissions
-
 These permissions allow the usage of specific traits.
 | Permission | Description | Default |
 |---|---|---|
@@ -79,23 +73,19 @@ These permissions allow the usage of specific traits.
 | `betterhorses.trait.revenantcurse` | Allows the Revenant Curse trait | `true` |
 ---
 # Command Permissions
-
 These permissions control command access.
-
 | Permission | Description | Default |
 |---|---|---|
 | `betterhorses.info` | Allows `/horse info` | `true` |
-| `betterhorses.neuter` | Allows `/horse neuter` and the optional shears-neutering interaction in the Standard version | `true` |
+| `betterhorses.neuter` | Allows `/horse neuter` and the optional shears-neutering interaction | `true` |
 | `betterhorses.create` | Allows `/horsecreate` | `op` |
 | `betterhorses.reload` | Allows `/horse reload` | `op` |
 | `betterhorses.spawn.command` | Allows `/horse spawn` | `true` |
 | `betterhorses.despawn` | Allows `/horse despawn` | `true` |
 
 ---
-
 # Wildcards
 ## `betterhorses.*`
-
 Grants:
 ```text
 betterhorses.mount
@@ -130,4 +120,6 @@ betterhorses.create
 betterhorses.reload
 betterhorses.spawn.command
 betterhorses.despawn
+betterhorses.automaticmounting
+betterhorses.automaticdismounting
 ```

@@ -278,7 +278,7 @@ Smooth gradient text.
 ### Rainbow
 
 ```yaml
-"<rainbow>Epic Horse</rainbow>"
+"<rainbow>BetterHorses</rainbow>"
 ```
 <img width="205" height="36" alt="image" src="https://github.com/user-attachments/assets/1eb16b3a-39e2-4051-9e60-a85db2601be5" />
 

@@ -9,15 +9,14 @@ Follow these steps to install BetterHorses on your server.
 Before installing, make sure your server meets these requirements:
 
 - **Minecraft 1.20.4+** (use compatible versions for 1.17 - 1.20.3)
-- **Java 21+**
-- **Paper or Spigot**
+- **Java 21+** (or the newer Java version required by your server)
+- **Paper, Spigot, or Folia**
 
 Recommended:
 
-- **Paper** for full feature support (especially horse growth scaling)
+- **Paper** for the Standard build. Visible horse growth and random size require the `SCALE` attribute, which is unavailable on Minecraft 1.20.4.
 
 ---
-
 ## Step 1 — Download the Plugin
 
 Download the latest BetterHorses `.jar` file from:
@@ -26,6 +25,8 @@ Download the latest BetterHorses `.jar` file from:
 - [SpigotMC](https://www.spigotmc.org/resources/better-horses.124223/)
 - [Hangar](https://hangar.papermc.io/LuisTTV/BetterHorses)
 - [CurseForge](https://www.curseforge.com/minecraft/bukkit-plugins/betterhorses)
+
+Choose the **Standard build** for Paper/Spigot, or the separate **Folia build** for Folia. Install only the build matching your server software.
 
 ---
 
@@ -38,7 +39,6 @@ Move the `.jar` file into your server’s `plugins` folder:
 ```
 
 ---
-
 ## Step 3 — Start the Server
 
 Start or restart your server.
@@ -70,7 +70,6 @@ Main files:
 See the Configuration pages for details.
 
 ---
-
 ## Step 5 — Reload or Restart
 
 After editing:

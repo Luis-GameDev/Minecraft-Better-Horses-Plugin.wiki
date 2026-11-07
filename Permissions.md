@@ -2,7 +2,6 @@
 
 BetterHorses comes with a fully permission-based system, allowing you to control nearly every feature of the plugin.
 Permissions for a specific feature only apply when the feature is enabled.
-
 ---
 ## Permission Overview
 | Permission | Description | Default |
@@ -14,7 +13,6 @@ Permissions for a specific feature only apply when the feature is enabled.
 
 ---
 # Basic Permissions
-
 These control the core horse interaction mechanics.
 | Permission | Description | Default |
 |---|---|---|
@@ -26,7 +24,6 @@ These control the core horse interaction mechanics.
 
 ---
 # Feature Permissions
-
 These control special plugin features.
 | Permission | Description | Default |
 |---|---|---|
@@ -36,9 +33,10 @@ These control special plugin features.
 | `betterhorses.training` | Allows training horses | `true` |
 | `betterhorses.cooldown.bypass` | Bypasses breeding cooldowns | `false` |
 | `betterhorses.inspect` | Allows private horse inspection by sneaking and right-clicking with an empty main hand | `true` |
+| `betterhorses.automaticmounting` | Allows automatic mounting after spawning; also requires `betterhorses.mount` | `true` |
+| `betterhorses.automaticdismounting` | Allows automatic storage when starting to sneak while riding; also requires `betterhorses.despawn` | `true` |
 ---
 # Rider Bonuses
-
 These permissions affect the rider while mounted.
 
 | Permission | Description | Default |
@@ -49,12 +47,10 @@ These permissions affect the rider while mounted.
 ---
 # Trait Permissions
 ## Global Trait Permissions
-
 | Permission | Description | Default |
 |---|---|---|
 | `betterhorses.trait.use` | Allows using active traits | `true` |
 | `betterhorses.trait.receive` | Allows receiving traited horses through breeding | `true` |
-
 ---
 ## Individual Trait Permissions
 These permissions allow the usage of specific traits.
@@ -82,7 +78,6 @@ These permissions control command access.
 | `betterhorses.reload` | Allows `/horse reload` | `op` |
 | `betterhorses.spawn.command` | Allows `/horse spawn` | `true` |
 | `betterhorses.despawn` | Allows `/horse despawn` | `true` |
-
 ---
 # Wildcards
 ## `betterhorses.*`

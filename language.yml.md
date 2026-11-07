@@ -18,7 +18,6 @@ This file is fully customizable and supports:
 - **MiniMessage formatting**
 - **PlaceholderAPI placeholders**
 - **Built-in BetterHorses placeholders**
-
 ---
 # File Structure
 The file is split into several sections:
@@ -41,7 +40,6 @@ Example:
 prefix: "&7[&6BetterHorses&7] "
 ```
 Output:
-
 ```text
 [BetterHorses] Your horse has been despawned.
 ```
@@ -63,7 +61,6 @@ messages:
 This allows full customization of wording.
 
 Examples:
-
 ```yaml
 messages:
   horse-despawned: "Your loyal %mount% has returned to your inventory."
@@ -78,7 +75,6 @@ messages:
   horse-usage: "Usage: /horse <%subcommands%>"
   unknown-subcommand: "Unknown subcommand. Use /horse <%subcommands%>"
 ```
-
 ---
 ## Neutering Messages
 ```yaml
@@ -94,7 +90,6 @@ messages:
 # Horse Item Display
 
 BetterHorses uses the language file for horse item names and lore.
-
 Example:
 ```yaml
 messages:
@@ -103,7 +98,6 @@ messages:
   lore-jump: "Jump: %value%"
   lore-health: "Health: %value% / %max%"
 ```
-
 This means you can fully redesign the horse item appearance.
 Example:
 ```yaml
@@ -126,7 +120,6 @@ traits:
   hellmare: "Hellmare"
   dashboost: "Dash Boost"
 ```
-
 You can rename them:
 ```yaml
 traits:
@@ -154,7 +147,6 @@ training-lore:
 ```
 
 Progress bar customization:
-
 ```yaml
 training-lore:
   progress-bar:
@@ -194,7 +186,6 @@ There are multiple debug views:
 - No target message
 
 Example:
-
 ```yaml
 messages:
   horse-info:
@@ -206,7 +197,6 @@ You can add or remove lines as you like.
 
 ---
 # Horse Inspection
-
 Private inspection text is configured under the top-level `horse-inspection` section:
 ```yaml
 horse-inspection:
@@ -231,15 +221,13 @@ horse-inspection:
     growth: "<gray>Growth: %growth_percent%% <dark_gray>(%growth_stage%/10)</dark_gray></gray>"
 ```
 Reorder or remove lines as desired. Empty optional stat lines are omitted automatically. Formatted stat lines use the same labels, units, and enabled categories as horse item lore.
-
 Formatted placeholders include `%health_line%`, `%speed_line%`, `%jump_line%`, `%growth_line%`, `%trait_line%`, `%neutered_line%`, `%training_title%`, `%riding_line%`, `%brushing_line%`, and `%feeding_line%`.
 Additional inspection placeholders include `%name%`, `%gender%`, `%owner%`, `%mount_type%`, `%color%`, `%style%`, `%current_health%`, `%max_health%`, `%speed%`, `%jump%`, `%speed_blocks%`, `%jump_blocks%`, `%growth_stage%`, `%growth_percent%`, `%trait%`, `%neutered%`, `%riding_percent%`, `%brushing_percent%`, and `%feeding_percent%`.
 The individual random-size multiplier is not displayed. Inspection behavior and duration are configured in [config.yml](https://github.com/Luis-GameDev/Minecraft-Better-Horses-Plugin/wiki/config.yml#horse-inspection).
-
 ---
 # MiniMessage Integration
 
-BetterHorses fully supports MiniMessage formatting.
+BetterHorses fully supports MiniMessage formatting. RGB colors and gradients are preserved in chat, horse/item names and lore, training text, private inspection, cooldown actionbars, and bossbar titles on Spigot, Paper, and Folia. Adventure is bundled; no separate Adventure plugin is required.
 
 This allows advanced formatting far beyond normal `&` color codes.
 
@@ -252,7 +240,6 @@ messages:
 
 ---
 ## MiniMessage Examples
-
 ### Colors
 
 ```text
@@ -260,6 +247,13 @@ messages:
 "<gold>Gold Text</gold>"
 "<green>Green Text</green>"
 ```
+RGB examples:
+```text
+"<#12ab34>Emerald Horse</#12ab34>"
+"<color:#12ab34>Emerald Horse</color>"
+"<gradient:#12ab34:#4477ff>%name%</gradient>"
+```
+Legacy `&` color codes remain supported, including hex colors such as `&#12ab34`.
 <img width="179" height="149" alt="image" src="https://github.com/user-attachments/assets/6635a71c-5a8a-4183-a4eb-730d0054429f" />
 
 ---
@@ -276,7 +270,6 @@ Smooth gradient text.
 
 ---
 ### Rainbow
-
 ```yaml
 "<rainbow>BetterHorses</rainbow>"
 ```
@@ -295,7 +288,6 @@ Smooth gradient text.
 
 ---
 ### Combined formatting
-
 ```yaml
 "<bold><gradient:gold:yellow>%name%</gradient></bold>"
 ```
@@ -318,7 +310,6 @@ Hovering over the text shows additional info.
 ```
 
 Clicking executes a command.
-
 Hover and click events apply to chat messages. They do not make horse item names or lore interactive.
 
 ---
@@ -332,7 +323,6 @@ This allows highly advanced UI customization.
 BetterHorses supports PlaceholderAPI. The relevant expansion or provider plugin must also be installed, and a player context must be available for player placeholders.
 
 This allows you to inject placeholders from:
-
 - Other plugins
 - Economy plugins
 - LuckPerms
@@ -354,7 +344,6 @@ Luis's Horse
 
 ---
 ## PlaceholderAPI Examples
-
 ### Player name
 
 ```text
@@ -377,7 +366,6 @@ Luis's Horse
 ```
 
 ---
-
 ### LuckPerms prefix
 
 ```text
@@ -402,7 +390,6 @@ messages:
 
 ---
 # BetterHorses Built-in Placeholders
-
 BetterHorses has many built-in placeholders:
 | Placeholder | Description |
 |---|---|
@@ -423,7 +410,6 @@ BetterHorses has many built-in placeholders:
 | `%neutered%` | Neutered state |
 | `%subcommands%` | Available subcommands in `/horse` usage messages |
 Placeholders are specific to the field being formatted. For example, item names support `%name%` and `%gender%`, while ordinary stat lore uses `%value%` and health lore also supports `%max%`. Debug and inspection text provide their own additional placeholders; the full list is not available in every field.
-
 ---
 # Notes
 - The listed placeholders are only available in the betterhorses configuration and are not accessible via PlaceholderAPI directly.

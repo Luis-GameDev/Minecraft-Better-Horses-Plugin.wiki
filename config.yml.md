@@ -30,6 +30,7 @@ Controls how horse stats are displayed in horse item lore.
 | `BLOCKS` | Converts speed to blocks per second and jump strength to jump height in blocks.|
 <img width="495" height="373" alt="image" src="https://github.com/user-attachments/assets/82562077-a6b5-4e48-9e91-964e002c9932" />
 <img width="492" height="377" alt="image" src="https://github.com/user-attachments/assets/387a74c7-4390-4a39-b86e-59f61a71628e" />
+
 ---
 ## Command Aliases
 ```yaml
